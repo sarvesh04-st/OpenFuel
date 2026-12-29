@@ -1,0 +1,17 @@
+# Local
+.local/
+.gradle/
+.kotlin/
+**/build/
+local.properties
+*.jks
+*.keystore
+.idea/
+*.iml
+*.apk
+*.aab
+*.ofb
+*.pem
+*.p12
+.env
+diary.json

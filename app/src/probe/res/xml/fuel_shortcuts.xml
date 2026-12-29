@@ -1,0 +1,11 @@
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+    <shortcut android:shortcutId="quick" android:icon="@drawable/icon" android:shortcutShortLabel="@string/quick_label">
+        <intent android:action="dev.openfuel.quick" android:targetPackage="dev.openfuel.probe" android:targetClass="dev.openfuel.MainActivity"/>
+    </shortcut>
+    <shortcut android:shortcutId="water" android:icon="@drawable/icon" android:shortcutShortLabel="@string/water_label">
+        <intent android:action="dev.openfuel.water" android:targetPackage="dev.openfuel.probe" android:targetClass="dev.openfuel.MainActivity"/>
+    </shortcut>
+    <shortcut android:shortcutId="planner" android:icon="@drawable/icon" android:shortcutShortLabel="@string/planner_label">
+        <intent android:action="dev.openfuel.planner" android:targetPackage="dev.openfuel.probe" android:targetClass="dev.openfuel.MainActivity"/>
+    </shortcut>
+</shortcuts>

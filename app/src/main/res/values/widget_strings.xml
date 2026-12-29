@@ -1,0 +1,8 @@
+<resources>
+    <string name="widget_name">OpenFuel · Today</string>
+    <string name="add_name">OpenFuel · Quick add</string>
+    <string name="quick_label">Quick add</string>
+    <string name="water_label">Daily check-in</string>
+    <string name="planner_label">Meal planner</string>
+    <string name="widget_placeholder">OpenFuel</string>
+</resources>

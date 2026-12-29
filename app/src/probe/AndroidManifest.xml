@@ -1,0 +1,4 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" xmlns:tools="http://schemas.android.com/tools">
+    <application android:label="OpenFuel Test" tools:replace="android:label"/>
+    <instrumentation android:name="dev.openfuel.PhoneChecks" android:targetPackage="dev.openfuel.probe"/>
+</manifest>

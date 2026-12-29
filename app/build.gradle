@@ -1,0 +1,49 @@
+plugins {
+    id 'com.android.application' version '9.1.0'
+    id 'org.jetbrains.kotlin.plugin.compose' version '2.2.10'
+}
+android {
+    namespace 'dev.openfuel'
+    compileSdk { version = release(36) { minorApiLevel = 1 } }
+    defaultConfig {
+        applicationId 'dev.openfuel'
+        minSdk 26
+        targetSdk 36
+        versionCode 13
+        versionName '1.2'
+    }
+    buildFeatures {
+        compose = true
+        buildConfig = true
+    }
+    // Keep personal test updates installable when moving between Studio and the CLI.
+    def personalKey = rootProject.file(".local/openfuel-debug.keystore")
+    if (personalKey.exists()) signingConfigs.debug.storeFile = personalKey
+    buildTypes {
+        personal {
+            initWith release
+            signingConfig signingConfigs.debug
+            matchingFallbacks = ['release']
+        }
+        probe {
+            initWith debug
+            applicationIdSuffix '.probe'
+            matchingFallbacks = ['debug']
+        }
+    }
+    compileOptions {
+        sourceCompatibility JavaVersion.VERSION_17
+        targetCompatibility JavaVersion.VERSION_17
+    }
+}
+dependencies {
+    implementation platform('androidx.compose:compose-bom:2025.10.01')
+    implementation 'androidx.activity:activity-compose:1.11.0'
+    implementation 'androidx.compose.material3:material3'
+}
+android.testOptions.unitTests.includeAndroidResources = true
+dependencies {
+    testImplementation 'junit:junit:4.13.2'
+    testImplementation 'org.robolectric:robolectric:4.16.1'
+    testImplementation 'androidx.compose.ui:ui-test-junit4'
+}

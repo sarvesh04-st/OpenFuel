@@ -1,0 +1,4 @@
+<TextView xmlns:android="http://schemas.android.com/apk/res/android" android:id="@+id/quick_action"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:gravity="center"
+    android:background="@drawable/widget_surface" android:text="@string/quick_label"
+    android:textColor="#DAC8FF" android:textSize="16sp" android:textStyle="bold"/>
