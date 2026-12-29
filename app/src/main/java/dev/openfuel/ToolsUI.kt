@@ -90,7 +90,7 @@ enum class Page { NUTRITION, RECIPE, PLANNER, BODY, INSIGHTS, ANDROID, PROFILES,
         verticalArrangement=Arrangement.spacedBy(19.dp)) {
         Row(verticalAlignment=Alignment.CenterVertically) {
             Glyph("flame",Accent,35)
-            Title("OpenFuel",28,modifier=Modifier.padding(start=8.dp))
+            Title(APP_NAME,28,modifier=Modifier.padding(start=8.dp))
         }
         Column(Modifier.fillMaxWidth().clip(RoundedCornerShape(30.dp)).background(cardBrush()).padding(24.dp),
             verticalArrangement=Arrangement.spacedBy(14.dp)) {
@@ -100,7 +100,7 @@ enum class Page { NUTRITION, RECIPE, PLANNER, BODY, INSIGHTS, ANDROID, PROFILES,
         }
         Note("Start with just calories and macros. You can add nutrients and goals whenever you want.")
         ToolRow("goal","Set daily goals","Optional training and rest days") {vm.introduced();vm.nav.goals=true}
-        ToolRow("export","Restore a diary","Use an OpenFuel JSON backup") {
+        ToolRow("export","Restore a diary","Use a compatible JSON backup") {
             if(!vm.busy) restore.launch(arrayOf("application/json","text/plain","application/octet-stream"))
         }
         Primary("Open my diary") {vm.introduced()}

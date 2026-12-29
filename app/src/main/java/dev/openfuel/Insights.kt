@@ -122,7 +122,7 @@ import androidx.compose.ui.geometry.Offset
                 }
             }
         }
-        Primary("Export report as CSV",!vm.busy) {export.launch("OpenFuel-${data.start}-${data.end}.csv")}
+        Primary("Export report as CSV",!vm.busy) {export.launch("$APP_NAME-${data.start}-${data.end}.csv")}
         Note("Includes daily totals, targets, check-ins and visible nutrients. Choose a private destination.",size=12)
     }
 }

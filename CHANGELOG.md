@@ -1,4 +1,12 @@
-# OpenFuel 1.2
+# MacroFitt 1.2.1
+
+Android build 14 · 29 December 2026
+
+- OpenFuel is now **MacroFitt**. The app name, widgets, notifications, lock screen, reports and new backup filenames use the new name.
+- Update in place to keep existing diaries, photos and settings. Existing backups are still supported. The Android package and signing identity are unchanged.
+- [Read the upgrade guide](docs/guide.md#updating-from-openfuel) before installing.
+
+## OpenFuel 1.2
 
 Android build 13 · 28 December 2026
 
@@ -9,4 +17,4 @@ Android build 13 · 28 December 2026
 - **Analytics** aligns food filters across reports and summary exports, explains meal averages and shows the seven-day weight trend only on weigh-in dates.
 - **Recovery** verifies backups and protects the original diary during migration. Reminder handling now accounts for clock changes and repeated deliveries.
 
-[Back up before updating](docs/guide.md#upgrading-from-111-or-earlier). Keep a separate copy with photos if needed. Version 1.1.1 cannot open new format 6 diaries. [Build status and device checks](README.md#verification).
+[Back up before updating](docs/guide.md#updating-from-openfuel). Keep a separate copy with photos if needed. Version 1.1.1 cannot open new format 6 diaries. [Build status and device checks](README.md#verification).

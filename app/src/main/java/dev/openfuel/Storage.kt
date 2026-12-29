@@ -331,7 +331,7 @@ class DiaryModel(application: Application): AndroidViewModel(application) {
         }
         message="Daily totals saved"
     }
-    fun inspect(uri: Uri) = runTask("Couldn’t read this OpenFuel backup. No changes made.") {
+    fun inspect(uri: Uri) = runTask("Couldn’t read this $APP_NAME backup. No changes made.") {
         candidate=null
         candidate = withContext(Dispatchers.IO) {
             checkNotNull(resolver.openInputStream(uri)).bufferedReader().use { reader ->

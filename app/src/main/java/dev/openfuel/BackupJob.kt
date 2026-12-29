@@ -15,6 +15,7 @@ import javax.crypto.*
 import javax.crypto.spec.GCMParameterSpec
 import kotlinx.coroutines.*
 
+// Keep the original keystore alias so saved scheduled-backup passwords still work.
 private const val alias="OpenFuel.autoBackup"
 private const val jobId=8811
 internal fun Context.archivePrefs()=getSharedPreferences("archive",Context.MODE_PRIVATE)
@@ -99,7 +100,7 @@ internal fun scheduledCopy(c:Context,force:Boolean=false,today:LocalDate=LocalDa
     val tree=Uri.parse(prefs.getString("folder",null)!!)
     val folder=destination ?: DocumentsFolder(c,tree)
     val suffix=uid()
-    val name="OpenFuel-$today-$suffix.ofb"
+    val name="$APP_NAME-$today-$suffix.ofb"
     val history="history-$tree"
     val previous=prefs.getString(history,"").orEmpty().lines().filter {it.isNotEmpty()}
     val keep=prefs.getInt("keep",7).also {require(it in 1..30)}
@@ -124,7 +125,7 @@ internal fun scheduledCopy(c:Context,force:Boolean=false,today:LocalDate=LocalDa
                 val original=item.substringBefore(' ')
                 val display=folder.name(old) ?: return@runCatching false
                 // Older versions stored only the UUID. Require the entire generated filename.
-                val matching=if(original.startsWith("OpenFuel-"))display==original else
+                val matching=if(original.startsWith("$APP_NAME-") || original.startsWith("OpenFuel-"))display==original else
                     Regex("OpenFuel-[0-9]{4}-[0-9]{2}-[0-9]{2}-"+Regex.escape(original)+"[.]ofb").matches(display)
                 matching && old!=uri && !folder.remove(old)
             }.getOrDefault(true)
@@ -140,7 +141,7 @@ fun copyFailure(c:Context) {
     m.createNotificationChannel(NotificationChannel("copies","Backup status",NotificationManager.IMPORTANCE_DEFAULT))
     try {
         m.notify(804,Notification.Builder(c,"copies").setSmallIcon(R.drawable.flame_layer)
-            .setContentTitle("OpenFuel").setContentText("Backup failed. Review Backup centre.")
+            .setContentTitle(APP_NAME).setContentText("Backup failed. Review Backup centre.")
             .setContentIntent(openAction(c,"diary")).setAutoCancel(true).build())
     } catch(_:SecurityException) {
         // The saved failure status remains available even if alerts were just disabled.

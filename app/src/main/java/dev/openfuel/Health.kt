@@ -38,7 +38,7 @@ import androidx.annotation.RequiresApi
 import java.time.ZoneId
 
 private const val readWeight="android.permission.health.READ_WEIGHT"
-private const val rationale="OpenFuel reads the latest weight on the date you choose. You review the value before saving. Imported weights stay in the local diary and are included in your own exports. No background reads or uploads."
+private const val rationale="$APP_NAME reads the latest weight on the date you choose. You review the value before saving. Imported weights stay in the local diary and are included in your own exports. No background reads or uploads."
 
 class WeightPrivacyActivity: Activity() {
     override fun onCreate(state:Bundle?) {
@@ -46,7 +46,7 @@ class WeightPrivacyActivity: Activity() {
         setContentView(android.widget.TextView(this).apply {
             setPadding(64,140,64,48)
             textSize=18f
-            text="OpenFuel\n\n$rationale\n\nYou can revoke access in Health Connect. Remove a saved value by clearing weight in the daily check-in."
+            text="$APP_NAME\n\n$rationale\n\nYou can revoke access in Health Connect. Remove a saved value by clearing weight in the daily check-in."
         })
     }
 }

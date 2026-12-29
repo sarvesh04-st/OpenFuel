@@ -68,7 +68,7 @@ private fun authenticate(activity:MainActivity,done:(Boolean)->Unit) {
     if(manager==null || manager.canAuthenticate(flags)!=BiometricManager.BIOMETRIC_SUCCESS) {
         done(false);return
     }
-    val prompt=BiometricPrompt.Builder(activity).setTitle("Unlock OpenFuel")
+    val prompt=BiometricPrompt.Builder(activity).setTitle("Unlock $APP_NAME")
         .setSubtitle("Use biometrics or your device screen lock").setAllowedAuthenticators(flags).build()
     prompt.authenticate(CancellationSignal(),activity.mainExecutor,object:BiometricPrompt.AuthenticationCallback() {
         override fun onAuthenticationSucceeded(result:BiometricPrompt.AuthenticationResult) {done(true)}
@@ -81,7 +81,7 @@ private fun authenticate(activity:MainActivity,done:(Boolean)->Unit) {
     Column(Modifier.fillMaxSize().safeDrawingPadding().padding(28.dp),verticalArrangement=Arrangement.Center,
         horizontalAlignment=Alignment.CenterHorizontally) {
         Glyph("flame",Accent,55)
-        Title("OpenFuel is locked",24,modifier=Modifier.padding(vertical=18.dp))
+        Title("$APP_NAME is locked",24,modifier=Modifier.padding(vertical=18.dp))
         Primary("Unlock",Build.VERSION.SDK_INT>=30) {
             if(Build.VERSION.SDK_INT>=30) authenticate(activity) { ok ->
                 if(ok) activity.locked=false else error=true
@@ -138,7 +138,7 @@ internal fun postReminder(context:Context,i:Int,due:Long,now:ZonedDateTime) {
     val name=if(i==4) "Water" else context.privateSettings().getString("meal$i",reminderLabels[i])
     val text=if(context.privateSettings().getBoolean("locked",false)) "Time to check your diary" else "$name reminder"
     val notification=Notification.Builder(context,channel).setSmallIcon(R.drawable.flame_layer)
-        .setContentTitle("OpenFuel").setContentText(text).setAutoCancel(true)
+        .setContentTitle(APP_NAME).setContentText(text).setAutoCancel(true)
         .setVisibility(Notification.VISIBILITY_PRIVATE)
         .setContentIntent(openAction(context,if(i==4) "water" else "meal$i")).build()
     try {
@@ -228,7 +228,7 @@ internal fun postReminder(context:Context,i:Int,due:Long,now:ZonedDateTime) {
                 OutlinedButton({
                     val pin=runCatching {manager!=null && manager.isRequestPinAppWidgetSupported &&
                         manager.requestPinAppWidget(ComponentName(activity,provider),null,null)}.getOrDefault(false)
-                    if(!pin) vm.message="Use your home screen’s widget menu to add OpenFuel."
+                    if(!pin) vm.message="Use your home screen’s widget menu to add $APP_NAME."
                 },Modifier.weight(1f)) {Text(if(i==0)"Daily totals" else "Quick add")}
             }
         }

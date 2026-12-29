@@ -115,7 +115,7 @@ import androidx.compose.ui.text.input.KeyboardType
             if(screen==0) {
                 AnalysisPanel("Portable archive") {
                     Note("Your diary, recipes, plans, tracking settings and supplement history in one .ofb file.")
-                    OutlinedButton({pick.launch("OpenFuel-"+LocalDate.now()+".ofb")},Modifier.fillMaxWidth()){
+                    OutlinedButton({pick.launch("$APP_NAME-"+LocalDate.now()+".ofb")},Modifier.fillMaxWidth()){
                         Text(if(target==null)"Choose destination" else "Change destination")
                     }
                     if(target!=null)Note("Destination selected",color=Mint,size=13)

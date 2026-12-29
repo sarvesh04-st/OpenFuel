@@ -57,16 +57,16 @@ private fun Int.countLabel(singular:String,plural:String=singular+"s") =
         Title("Your data",20,modifier=Modifier.padding(top=6.dp))
         ToolRow("export","Backup centre","Scheduled copies, encryption and photos") {vm.nav.page=Page.VAULT}
         Column(Modifier.fillMaxWidth().panel().padding(18.dp),verticalArrangement=Arrangement.spacedBy(12.dp)) {
-            Note("OpenFuel keeps your diary on this device. Export before changing phones. Plain JSON excludes photos. Backup centre can include them.")
+            Note("$APP_NAME keeps your diary on this device. Export before changing phones. Plain JSON excludes photos. Backup centre can include them.")
             Text("${book.entries.size.countLabel("entry","entries")}   ·   ${book.foods.size.countLabel("saved food")}   ·   ${book.presets.size.countLabel("preset")}",color=Accent,fontSize=14.sp)
-            Primary("Export backup",!vm.busy) { export.launch("OpenFuel-${LocalDate.now()}.json") }
+            Primary("Export backup",!vm.busy) { export.launch("$APP_NAME-${LocalDate.now()}.json") }
             Note("Last export  ·  "+backupTime(vm.lastExport),size=13)
             RecoveryOptions(vm)
             Note("Backups are plain JSON files. Choose a private location.",size=13)
         }
         Row(Modifier.padding(vertical=9.dp),verticalAlignment=Alignment.CenterVertically) {
             Glyph("flame",Accent,22)
-            Note("OpenFuel   /   ${BuildConfig.VERSION_NAME}   ·   Offline edition",Modifier.padding(start=8.dp),size=13)
+            Note("$APP_NAME   /   ${BuildConfig.VERSION_NAME}   ·   Offline edition",Modifier.padding(start=8.dp),size=13)
         }
     }
 }

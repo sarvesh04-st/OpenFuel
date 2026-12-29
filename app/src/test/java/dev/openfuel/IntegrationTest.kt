@@ -147,7 +147,7 @@ class IntegrationTest {
         }
         ui.activityRule.scenario.moveToState(Lifecycle.State.CREATED)
         ui.activityRule.scenario.moveToState(Lifecycle.State.RESUMED)
-        ui.onNodeWithText("OpenFuel is locked").assertExists()
+        ui.onNodeWithText("MacroFitt is locked").assertExists()
         ui.onNodeWithText("Draft").assertDoesNotExist()
         assertTrue(ui.activity.window.attributes.flags and WindowManager.LayoutParams.FLAG_SECURE !=0)
         ui.runOnIdle {ui.activity.locked=false}

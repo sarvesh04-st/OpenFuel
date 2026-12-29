@@ -58,7 +58,7 @@ import androidx.compose.animation.animateColorAsState
         Row(verticalAlignment=Alignment.CenterVertically) {
             Glyph("flame",Accent,31)
             Spacer(Modifier.width(6.dp))
-            Text("OpenFuel",Modifier.weight(1f),fontFamily=Display,fontWeight=FontWeight.Bold,maxLines=1,
+            Text(APP_NAME,Modifier.weight(1f),fontFamily=Display,fontWeight=FontWeight.Bold,maxLines=1,
                 autoSize=TextAutoSize.StepBased(15.sp,26.sp))
             IconButton({ nav.journal=true },Modifier.semantics {contentDescription="Day details"}) {
                 Glyph(if(book.foodDayComplete(day)) "check" else "Diary",Accent,20)

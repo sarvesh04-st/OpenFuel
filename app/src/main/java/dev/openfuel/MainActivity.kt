@@ -34,6 +34,8 @@ import androidx.lifecycle.repeatOnLifecycle
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import kotlinx.coroutines.delay
 
+internal const val APP_NAME = "MacroFitt"
+
 class MainActivity : ComponentActivity() {
     internal val vm by viewModels<DiaryModel> {
         viewModelFactory { initializer { DiaryModel(application) } }
@@ -66,7 +68,7 @@ class MainActivity : ComponentActivity() {
                             if(action?.startsWith("dev.openfuel.")==true) vm.shortcut(action.substringAfterLast('.'))
                         }
                     }
-                    OpenFuel(vm)
+                    MacroFitt(vm)
                 }
             }
         }
@@ -118,7 +120,7 @@ class Navigation {
     fun add(meal:Int=mealNow(),food:Food?=null) { draft=Draft(meal,food=food) }
 }
 
-@Composable fun OpenFuel(vm:DiaryModel) {
+@Composable fun MacroFitt(vm:DiaryModel) {
     val nav=vm.nav
     val book=vm.book
     val ctx=LocalContext.current
@@ -140,7 +142,7 @@ class Navigation {
             when {
                 book==null -> Column(Modifier.align(Alignment.Center).verticalScroll(rememberScrollState()).padding(28.dp),horizontalAlignment=Alignment.CenterHorizontally) {
                     Glyph("flame",Accent,46)
-                    Title("OpenFuel",26)
+                    Title(APP_NAME,26)
                     if (!vm.busy) {
                         Note("Your diary couldn’t be opened.")
                         TextButton(vm::load) { Text("Try again") }

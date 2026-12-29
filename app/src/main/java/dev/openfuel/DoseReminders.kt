@@ -58,7 +58,7 @@ internal fun postDoses(app:Context,gym:Gym,due:Long,now:ZonedDateTime) {
     val title=if(prefs.getBoolean("locked",false)) "Check your diary"
         else todo.map {it.first.name}.distinct().joinToString(" · ")
     val note=Notification.Builder(app,channel).setSmallIcon(R.drawable.flame_layer)
-        .setContentTitle("OpenFuel").setContentText(title).setVisibility(Notification.VISIBILITY_PRIVATE)
+        .setContentTitle(APP_NAME).setContentText(title).setVisibility(Notification.VISIBILITY_PRIVATE)
         .setContentIntent(openAction(app,"supplements")).setAutoCancel(true).build()
     nm.notify(521,note)
     prefs.edit {putLong("postedDose",due)}

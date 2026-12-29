@@ -20,10 +20,10 @@ fun DeepReport.pdf(other:DeepReport,out:OutputStream) {
     fun newPage() {
         pages.add(StringBuilder())
         box(32,28,531,70,"0.90 0.86 1")
-        text("OpenFuel    /    Progress",49,60,20,true)
+        text("$APP_NAME    /    Progress",49,60,20,true)
         text(span.label()+"   /   "+scopeLabel(),49,82,10)
         text("PAGE  "+pages.size,490,61,10,true,purple)
-        text("OpenFuel   /   Private diary report",40,815,9,false,purple)
+        text("$APP_NAME   /   Private diary report",40,815,9,false,purple)
         y=121
     }
     fun fit(height:Int){if(y+height>788)newPage()}

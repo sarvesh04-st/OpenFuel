@@ -69,7 +69,7 @@ fun Trends(vm: DiaryModel, book: Book,initial:LocalDate,back:()->Unit,completeOn
             "Save CSV", { exportDialog = false }) {
             exportDialog = false
             pendingCsv = report.csv(completeOnly)
-            export.launch("OpenFuel-${report.start}-to-${report.end}.csv")
+            export.launch("$APP_NAME-${report.start}-to-${report.end}.csv")
         }
     }
     val colors = coreMeasures.map {metricTint(it)}

@@ -89,7 +89,7 @@ class PhoneChecks:Instrumentation() {
             check(op!=null)
             val channel="device_test"
             val nm=c.getSystemService(NotificationManager::class.java)!!
-            nm.createNotificationChannel(NotificationChannel(channel,"OpenFuel test",NotificationManager.IMPORTANCE_LOW))
+            nm.createNotificationChannel(NotificationChannel(channel,"MacroFitt test",NotificationManager.IMPORTANCE_LOW))
             report("Reminder alarms scheduled, channel created: "+(nm.getNotificationChannel(channel)!=null)+" notifications allowed: "+notificationsAllowed(c))
             val temp=ByteArrayOutputStream()
             val key="throwaway test data".toCharArray()

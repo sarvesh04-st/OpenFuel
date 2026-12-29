@@ -1,17 +1,19 @@
-# OpenFuel 1.2
+# MacroFitt 1.2.1
 
-A manual calorie and macro diary for Android 8.0 or newer. OpenFuel starts empty and needs no account, internet permission or food catalogue.
+A manual calorie and macro diary for Android 8.0 or newer. MacroFitt starts empty and needs no account, internet permission or food catalogue.
 
-[OpenFuel](../README.md) · [Changes in 1.2](../CHANGELOG.md)
+[MacroFitt](../README.md) · [Changes in 1.2.1](../CHANGELOG.md)
 
-## Upgrading from 1.1.1 or earlier
+## Updating from OpenFuel
+
+MacroFitt is the new name for OpenFuel. The app keeps your diary, goals and local preferences when you update in place.
 
 1. Save **Settings → Export backup** somewhere off the phone. JSON excludes photos. If you have progress photos, use **Backup centre** to also export and verify a portable archive with photos. Keep your originals and any archive password.
-2. Install **OpenFuel-1.2.apk** over the existing app. Keep the installed app and its storage intact if Android reports a signature or version conflict. Check the Settings footer for 1.2.
+2. Install **MacroFitt-1.2.1.apk** over the existing app. Keep the installed app and its storage intact if Android reports a signature or version conflict. Check the Settings footer for 1.2.1.
 3. Check your diary, goals and photo dates. The first ordinary save of an older diary keeps a private snapshot of its original contents. Save a fresh off-device backup after checking the update.
-4. Version 1.2 reads diary formats 1–6 and writes format 6. Keep your original pre-update export. Version 1.1.1 cannot read format 6. An older installer alone cannot recover the diary. If recovery is needed, preview a verified backup in a compatible version before accepting replacement.
+4. Version 1.2.1 reads diary formats 1–6 and writes format 6. Keep your original pre-update export. Version 1.1.1 cannot read format 6. An older installer alone cannot recover the diary. If recovery is needed, preview a verified backup in a compatible version before accepting replacement.
 
-## Using OpenFuel 1.2
+## Using MacroFitt 1.2.1
 
 ### Diary and controls
 
@@ -61,11 +63,11 @@ Open **Settings → Backup centre** for portable .ofb archives. Your previous **
 
 Open **Settings → Nutrition**. **Micronutrient tracking** starts off. Turn it on, choose individual vitamins and minerals, enter any daily targets you want and tap **Save nutrition**. You can turn the master switch off again. Your selections, targets and earlier values remain in the diary, even when you edit an old food while those fields are hidden. The extra fields and report columns appear only for the nutrients you enable. Fibre, sugar and sodium have independent switches. Calories, protein, carbs and fat are always available.
 
-Use the units printed beside each field. An empty extra field means unknown. Enter 0 for a measured zero. Totals reflect only what you enter. OpenFuel keeps the food library manual and supplies no suggested nutrient targets.
+Use the units printed beside each field. An empty extra field means unknown. Enter 0 for a measured zero. Totals reflect only what you enter. MacroFitt keeps the food library manual and supplies no suggested nutrient targets.
 
 ### Recipes and planning
 
-- Add ingredients to **Foods** or log them once, then open **Foods → Recipes → Build a recipe**. Choose ingredients, quantities for the whole batch, portions made and a unit such as bowl. OpenFuel calculates the nutrition per portion. Use **Log recipe** to record any fraction. Past entries retain their values when a recipe changes.
+- Add ingredients to **Foods** or log them once, then open **Foods → Recipes → Build a recipe**. Choose ingredients, quantities for the whole batch, portions made and a unit such as bowl. MacroFitt calculates the nutrition per portion. Use **Log recipe** to record any fraction. Past entries retain their values when a recipe changes.
 - Use **Custom serving unit** for a food measured by slice, scoop or cup. You can duplicate a saved food from its editor or duplicate a recipe from its card.
 - Open **Settings → Meal planner** or the planner below your diary. Choose a date and meal and save foods, recipes or presets. Plans stay separate from consumed calories. Tap **Eaten** on or after the planned date to move an item to that day’s diary.
 - Under **Settings → Goal profiles**, save your current targets and schedule to Cut, Maintenance or Bulk. Apply one on a selected date. Optional **Calorie banking** deducts all logged food once and divides the current week’s balance across today and future unfinished dates. Past gaps stay visible and targets stay intact.
@@ -79,10 +81,10 @@ Use the units printed beside each field. An empty extra field means unknown. Ent
 
 ### Phone features
 
-- Open **Settings → Android & privacy**. You can add a daily totals widget or Quick add widget from here or through the launcher. Long-press the OpenFuel icon for quick actions on supported launchers.
+- Open **Settings → Android & privacy**. You can add a daily totals widget or Quick add widget from here or through the launcher. Long-press the MacroFitt icon for quick actions on supported launchers.
 - Set meal and water reminders individually. Allow notifications if prompted. Times follow the local clock and delivery can be delayed by Android power management.
-- Enable **Biometrics or screen lock** on Android 11 or newer with a device lock configured. OpenFuel requests authentication when you return, hides widget totals and blocks screen capture while enabled. Keep your device lock configured. This feature does not encrypt exported files.
-- Optional **Health Connect** weight import is available on supported Android 14+ phones. Choose the day and tap **Review weight**. Grant read access and confirm the latest available weight for that day. OpenFuel makes no background health requests and writes nothing back to Health Connect. Manual check-ins remain available.
+- Enable **Biometrics or screen lock** on Android 11 or newer with a device lock configured. MacroFitt requests authentication when you return, hides widget totals and blocks screen capture while enabled. Keep your device lock configured. This feature does not encrypt exported files.
+- Optional **Health Connect** weight import is available on supported Android 14+ phones. Choose the day and tap **Review weight**. Grant read access and confirm the latest available weight for that day. MacroFitt makes no background health requests and writes nothing back to Health Connect. Manual check-ins remain available.
 - Lock, reminder, widget and appearance preferences stay on the device. The exported diary includes nutrient settings and logged values, recipes, plans, goal profiles, banking and body measurements. Protect the exported JSON and CSV files as private data.
 
 ## Earlier features included in 1.0
@@ -107,9 +109,9 @@ Use the units printed beside each field. An empty extra field means unknown. Ent
 
 ### Backup and recovery
 
-OpenFuel saves a local snapshot on each diary write and keeps the latest snapshot for each of seven saved dates. Settings shows the last export and local snapshot times. Open **Local backups** and select a copy to review it. **Replace** confirms a full restore. OpenFuel keeps a separate copy before restoring and preserves an older diary on the first upgrade write. If a diary cannot be opened, the recovery screen offers local snapshots and exported JSON files.
+MacroFitt saves a local snapshot on each diary write and keeps the latest snapshot for each of seven saved dates. Settings shows the last export and local snapshot times. Open **Local backups** and select a copy to review it. **Replace** confirms a full restore. MacroFitt keeps a separate copy before restoring and preserves an older diary on the first upgrade write. If a diary cannot be opened, the recovery screen offers local snapshots and exported JSON files.
 
-All local copies disappear if app storage is cleared or OpenFuel is uninstalled. Use **Export backup** for a separate file before switching phones or clearing data. New diary files require OpenFuel 1.2 or later.
+All local copies disappear if app storage is cleared or MacroFitt is uninstalled. Use **Export backup** for a separate file before switching phones or clearing data. Format 6 diaries work with MacroFitt and OpenFuel 1.2.
 
 ## Analytics → Reports → Daily trends
 
@@ -139,7 +141,7 @@ Use **Settings → Personalize** or **Customize diary** below the diary.
 
 - Select Lavender, Mint, Orange, Blue or Mono and optionally enable the pure black background. The preview shows totals for your selected day.
 - Use the arrows to change section order and the switches to control visibility. Keep at least one section visible. Reset layout restores the three original sections in detailed mode and hides optional sections.
-- Haptics use the phone’s touch feedback settings. Disable them inside OpenFuel to turn off OpenFuel’s feedback.
+- Haptics use the phone’s touch feedback settings. Disable them inside MacroFitt to turn off MacroFitt’s feedback.
 - Swipe left to advance a day and right to go back. Inside an expanded meal, swipe an individual food right to edit or left to review a deletion. You can also tap the food to edit it.
 - On supported Android launchers, the themed icon follows the system icon palette when themed icons are enabled.
 

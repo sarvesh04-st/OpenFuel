@@ -151,6 +151,32 @@ class RecoveryTest {
         override fun name(uri:Uri)=file(uri).takeIf {it.exists()}?.name?.let {if(uri==renamed)"archive-$it" else it}
         override fun remove(uri:Uri)=!locked && file(uri).delete()
     }
+    @Test fun renamedAppKeepsItsIdentityAndRotatesOnlyRecordedLegacyArchives() {
+        assertEquals("dev.openfuel",app.packageName)
+        assertEquals("MacroFitt",app.getString(R.string.app_name))
+        assertEquals(APP_NAME,app.getString(R.string.app_name))
+        assertEquals("MacroFitt · Today",app.getString(R.string.widget_name))
+        assertEquals("MacroFitt · Quick add",app.getString(R.string.add_name))
+        val folder=TestFolder(File(app.cacheDir,"retention").apply {mkdirs()})
+        val tree="content://synthetic/tree/old"
+        configureCopies(app,tree,1,1,false,null)
+        val oldName="OpenFuel-2026-01-01-"+uid()+".ofb"
+        val old=folder.create(oldName)
+        val suffix=uid()
+        val older=folder.create("OpenFuel-2025-01-01-$suffix.ofb")
+        val other=folder.create("OpenFuel-2026-01-01-"+uid()+".ofb")
+        listOf(old,older,other).forEach { folder.file(it).writeText("sample") }
+        app.archivePrefs().edit().putString("history-$tree","$suffix $older\n$oldName $old").commit()
+        scheduledCopy(app,true,day,folder)
+        assertFalse(folder.file(old).exists())
+        assertFalse(folder.file(older).exists())
+        assertTrue(folder.file(other).exists())
+        val fresh=folder.created.last()
+        assertTrue(folder.file(fresh).name.startsWith("MacroFitt-$day-"))
+        val verified=inspectVault(app,folder.file(fresh).inputStream(),null)
+        try {assertEquals(b,verified.book)} finally {verified.discard()}
+    }
+
     @Test fun scheduledFailuresPreserveLastGoodArchiveAndOnlyRotateOwnedFiles() {
         val folder=TestFolder(File(app.cacheDir,"copies").apply {mkdirs()})
         val tree="content://synthetic/tree/one"

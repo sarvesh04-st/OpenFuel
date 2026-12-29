@@ -12,6 +12,7 @@ import javax.crypto.*
 import javax.crypto.spec.*
 import java.nio.file.Files
 
+// The archive header also identifies earlier encrypted backups. It is independent of the display name.
 private const val MAGIC="OpenFuel/1.1"
 private val random=SecureRandom()
 private fun nonce(n:Int)=ByteArray(n).also {random.nextBytes(it)}

@@ -95,7 +95,7 @@ fun DeepReport.card(out:OutputStream,other:DeepReport?=null) {
             if(w>width)paint.textSize*=width/w
             c.drawText(text,x.toFloat(),y.toFloat(),paint)
         }
-        label("OpenFuel",64,101,390,54,lavender,true)
+        label(APP_NAME,64,101,390,54,lavender,true)
         label(span.shortLabel(),485,98,530,37,white)
         c.drawRoundRect(60f,151f,1020f,458f,48f,48f,pen(1f,lavender))
         label(foodMode(completeOnly),101,222,620,37,ink,true)
@@ -131,7 +131,7 @@ fun DeepReport.card(out:OutputStream,other:DeepReport?=null) {
 @Composable fun ReportExport(vm:DiaryModel,a:DeepReport,other:DeepReport) {
     val ctx=LocalContext.current
     val scope=rememberCoroutineScope()
-    val base="OpenFuel-"+a.span.first+"-"+a.span.last
+    val base="$APP_NAME-"+a.span.first+"-"+a.span.last
     val csv=rememberLauncherForActivityResult(ActivityResultContracts.CreateDocument("text/csv")){uri->
         uri?.let {vm.exportReport(it){a.csv(other)}}
     }
@@ -168,7 +168,7 @@ fun DeepReport.card(out:OutputStream,other:DeepReport?=null) {
                 val uri=withContext(Dispatchers.IO){
                     val dir=File(ctx.cacheDir,"cards").apply {mkdirs()}
                     dir.listFiles().orEmpty().filter {it.lastModified()<System.currentTimeMillis()-86400000}.forEach {it.delete()}
-                    val file=File(dir,"OpenFuel-"+uid()+".png")
+                    val file=File(dir,"$APP_NAME-"+uid()+".png")
                     file.outputStream().use {a.card(it,other)}
                     androidx.core.content.FileProvider.getUriForFile(ctx,ctx.packageName+".cards",file)
                 }
