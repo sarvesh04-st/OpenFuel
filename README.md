@@ -4,7 +4,7 @@
 
 **An offline calorie and macro diary for Android**
 
-[Download v1.2 APK](https://github.com/sarvesh04-st/OpenFuel/raw/refs/heads/main/downloads/OpenFuel-1.2.apk) · [Release notes](CHANGELOG.md) · [User guide](docs/guide.md)
+[Download v1.2 APK](https://github.com/sarvesh04-st/OpenFuel/releases/download/v1.2/OpenFuel-1.2.apk) · [Release notes](CHANGELOG.md) · [User guide](docs/guide.md)
 
 Android 8.0+ · Kotlin · Jetpack Compose
 
@@ -27,7 +27,7 @@ OpenFuel starts with an empty diary. Enter the nutrition values from a label onc
 
 ## Install or update
 
-Download **OpenFuel-1.2.apk** from the [downloads folder](downloads/) and open it on an Android 8.0 or newer device. The package is `dev.openfuel`, version code 13.
+Download **OpenFuel-1.2.apk** from the [v1.2 release](https://github.com/sarvesh04-st/OpenFuel/releases/tag/v1.2) and open it on an Android 8.0 or newer device. The package is `dev.openfuel`, version code 13.
 
 **Updating from 1.1.1?** Export your diary first and keep a copy off the phone. JSON backups exclude photos. For progress photos, also save a verified archive through **Settings → Backup centre**. Install over the existing app. If Android reports a signing conflict, keep the existing installation and its data intact. Version 1.2 writes diary format 6, which older versions cannot open.
 
